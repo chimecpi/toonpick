@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOONPICK - 내 손안의 인생 웹툰 추천 AI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;700;900&display=swap');
+        
+        /* 외부 라이브러리 없이 자체적으로 디자인 완벽 구현 */
+        * { box-sizing: border-box; font-family: 'Pretendard', sans-serif; }
+        body { background-color: #F8FAFC; color: #0F2A4A; margin: 0; padding: 0; }
+        
+        /* 공통 화면 레이아웃 */
+        .app-screen { 
+            max-width: 420px; margin: 0 auto; min-height: 100vh; background-color: #ffffff;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05); display: none; flex-direction: column; position: relative;
+        }
+
+        /* 1. 스플래시 전용 디자인 */
+        #screen-splash { background-color: #1D4ED8; color: #ffffff; align-items: center; justify-content: center; text-align: center; padding: 2rem; }
+        .splash-title { font-size: 3rem; font-weight: 900; margin: 1rem 0 0.5rem; letter-spacing: 1px; }
+        .splash-desc { color: #DBEAFE; margin-bottom: 3rem; font-size: 0.9rem; }
+        .btn-start { width: 100%; background: #ffffff; color: #1D4ED8; padding: 1.2rem; border-radius: 99px; font-weight: bold; font-size: 1.1rem; border: none; cursor: pointer; transition: 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .btn-start:active { transform: scale(0.97); }
+
+        /* 화면 여백 및 타이포그래피 */
+        .pad-6 { padding: 1.5rem; }
+        .title-main { font-size: 1.5rem; font-weight: 700; margin: 2rem 0 0.5rem; }
+        .text-blue { color: #1D4ED8; }
+        .desc-sub { color: #64748B; font-size: 0.85rem; margin-bottom: 1.5rem; }
+        .group-title { font-weight: 700; margin-bottom: 0.8rem; font-size: 0.95rem; }
+        .mb-section { margin-bottom: 2.5rem; }
+
+        /* 취향 칩(Chip) 디자인 */
+        .chip-container { display: flex; flex-wrap: wrap; gap: 8px; }
+        .interactive-chip { 
+            padding: 10px 18px; border: 1px solid #E2E8F0; border-radius: 999px; 
+            font-size: 0.85rem; font-weight: 500; background-color: #ffffff; color: #0F2A4A; 
+            cursor: pointer; outline: none; transition: 0.2s; 
+        }
+        .interactive-chip.selected { background-color: #1D4ED8; color: #ffffff; border-color: #1D4ED8; font-weight: 700; }
+
+        /* 버튼류 */
+        .btn-primary { width: 100%; background: #2563EB; color: #ffffff; padding: 1.1rem; border-radius: 12px; font-weight: bold; border: none; font-size: 1rem; cursor: pointer; margin-top: auto; }
+        .btn-outline { width: 100%; background: #ffffff; color: #0F2A4A; padding: 1.1rem; border-radius: 12px; font-weight: bold; border: 1px solid #CBD5E1; font-size: 1rem; cursor: pointer; margin-top: 2rem; }
+
+        /* 로딩 스피너 */
+        .loading-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; text-align: center; }
+        .spinner { border: 4px solid #F1F5F9; border-top: 4px solid #2563EB; border-radius: 50%; width: 45px; height: 45px; animation: spin 1s linear infinite; margin-bottom: 1rem; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* 결과 화면 디자인 */
+        .result-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; margin-top: 1rem; }
+        .result-title { font-size: 1.2rem; font-weight: 700; margin: 0; }
+        .tag-text { font-size: 0.75rem; color: #2563EB; font-weight: 700; margin-top: 4px; }
+        .btn-retry { background: none; border: none; color: #64748B; font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; gap: 4px; }
+        .result-list { flex-grow: 1; overflow-y: auto; }
+        
+        /* 카드 디자인 */
+        .card { border: 1px solid #E2E8F0; border-left: 4px solid #2563EB; border-radius: 12px; padding: 1rem; margin-bottom: 0.8rem; background: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .card-tags { display: flex; gap: 6px; margin-bottom: 8px; }
+        .badge { padding: 3px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: 700; }
+        .badge-genre { background-color: #DBEAFE; color: #1E3A8A; }
+        .badge-style { background-color: #F3E8FF; color: #6B21A
